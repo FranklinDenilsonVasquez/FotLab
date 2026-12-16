@@ -27,8 +27,8 @@ These instructions will get you a copy of the project running locally for develo
 Clone the repository and set up the backend:
 
 ```bash
-git clone https://github.com/FranklinDenilsonVasquez/nfl-live-tracker.git
-cd nfl-live-tracker
+git clone https://github.com/FranklinDenilsonVasquez/FotLab.git
+cd FotLab
 
 python -m venv venv
 venv/Scripts/activate   # Windows
