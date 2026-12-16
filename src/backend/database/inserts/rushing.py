@@ -28,7 +28,7 @@ def insert_rushing_player_stats(cursor, stat_list, player_map):
         ))
 
     if not rushing_values:
-        logger.warning("No kicking data present")
+        logger.warning("No rushing data present")
         return
 
     try:

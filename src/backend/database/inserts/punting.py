@@ -25,7 +25,7 @@ def insert_punting_player_stats(cursor, stat_list, player_map):
             s["long_punt"]
         ))
     if not punting_values:
-        logger.warning("No kicking data present")
+        logger.warning("No punting data present")
         return
 
     try:

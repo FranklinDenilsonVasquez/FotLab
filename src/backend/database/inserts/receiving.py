@@ -27,7 +27,7 @@ def insert_receiving_player_stats(cursor, stat_list, player_map):
         ))
 
     if not receiving_values:
-        logger.warning("No kicking data present")
+        logger.warning("No receiving data present")
         return
 
     try:

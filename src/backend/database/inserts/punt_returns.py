@@ -25,7 +25,7 @@ def insert_punt_return_player_stats(cursor, stat_list, player_map):
         ))
 
     if not punt_return_values:
-        logger.warning("No kicking data present")
+        logger.warning("No punt return data present")
         return
 
     try:

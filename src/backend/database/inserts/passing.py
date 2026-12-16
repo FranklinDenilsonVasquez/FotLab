@@ -30,7 +30,7 @@ def insert_player_passing_stats(cursor, stat_list, player_map):
         ))
 
     if not passing_values:
-        logger.warning("No kicking data present")
+        logger.warning("No passing data present")
         return
 
     try:
