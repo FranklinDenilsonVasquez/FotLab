@@ -43,6 +43,25 @@ Set up PostgreSQL, then load the initial dataset via the provided ETL scripts:
 python -m src.backend.scripts.insert_all
 ```
 
+### Database changes
+
+`src/backend/database/schema.sql` is the full schema for a fresh database.
+Changes to an existing database live in `src/backend/database/migrations/`, and the Postgres functions the API calls live in `src/backend/database/functions/`.
+Both are safe to re-run.
+Apply them as the database user that owns the objects:
+
+```bash
+psql -d nfl_tracker -f src/backend/database/migrations/0001_add_player_game.sql
+psql -d nfl_tracker -f src/backend/database/functions/get_player_game_stats.sql
+```
+
+After `0001_add_player_game.sql`, backfill the new `player_game` table for games that were already ingested.
+It re-fetches each game from the API (one request per game) and can be stopped and resumed:
+
+```bash
+python -m src.backend.scripts.backfill_player_game
+```
+
 Start the API server:
 
 ```bash
@@ -77,6 +96,8 @@ npm run test
 ### Break down into end-to-end tests
 
 The backend test suite focuses on the ETL normalization logic - verifying that quirks in the external API's response format (like fractional-string stats) are parsed into correct, well-typed values before they're inserted into the database.
+
+`src/backend/tests/test_player_game.py` also runs `get_player_game_stats()` against the database from `.env`, inside a transaction that is always rolled back, and is skipped when no database is reachable.
 
 ## Deployment
 

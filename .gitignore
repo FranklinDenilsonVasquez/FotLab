@@ -19,5 +19,8 @@ frank/
 
 # DB backups
 *.sql
+# ...but versioned schema changes and Postgres functions are source code
+!src/backend/database/migrations/*.sql
+!src/backend/database/functions/*.sql
 
 

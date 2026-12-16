@@ -1,6 +1,16 @@
 # FotLab
 
-Tracks NFL game, team, and player stats (2022-2024 seasons) and surfaces them through a FastAPI backend and React frontend.
+Tracks NFL game, team, and player stats for past and present seasons and surfaces them through a FastAPI backend and React frontend.
+
+## Games and Rosters
+
+**Player Game Appearance**:
+A player taking part in one specific game, recorded as one `player_game` row with the team they played for in that game. Taken from the game's own API response at ingestion time, so it is correct even for a player traded mid-season. A player appears in a game if they recorded stats in any stat group, including only fumbles or returns. The source of truth for which side of a game a player is shown on (see `docs/adr/0004-player-game-appearance-table.md`).
+_Avoid_: Roster, player team (both mean the Season Roster below)
+
+**Season Roster**:
+The team a player is listed under for a season, with their jersey number, stored in `player_team`. One team per player per season, so it cannot represent a mid-season trade. Used for team roster views, never to decide which team a player played for in a given game.
+_Avoid_: Player's team (ambiguous: say Season Roster or Player Game Appearance)
 
 ## Language
 

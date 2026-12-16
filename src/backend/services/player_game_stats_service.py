@@ -49,6 +49,7 @@ from src.backend.database.inserts.punt_returns import insert_punt_return_player_
 from src.backend.database.inserts.punting import insert_punting_player_stats
 from src.backend.database.inserts.receiving import insert_receiving_player_stats
 from src.backend.database.inserts.rushing import insert_rushing_player_stats
+from src.backend.database.inserts.player_game import insert_player_game
 from src.backend.database.repositories.player_repository import get_player_map_for_stats
 from src.backend.services.rating_service import compute_and_store_ratings
 from src.backend.utils.logging import logger
@@ -66,6 +67,10 @@ def process_player_game_stats(conn, game_response, game_id=None):
     try:
         with conn.cursor() as cursor:
             player_map = get_player_map_for_stats(cursor, all_stats_flat)
+
+            # Who played for whom in this game; read by get_player_game_stats()
+            # to place each player on the home or away side.
+            insert_player_game(cursor, all_stats_flat, player_map)
 
             insert_defense_player_stat(cursor, grouped_stats["defensive"], player_map)
             insert_fumble_player_stats(cursor, grouped_stats["fumbles"], player_map)

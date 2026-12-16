@@ -19,7 +19,7 @@ python -m src.backend.scripts.insert_standings
 
 ### Environment
 
-The ETL free plan only supports seasons 2022–2024.
+The API plan covers any season.
 
 ## Architecture
 
@@ -44,7 +44,9 @@ Components in `components/` follow a flat directory per feature (e.g., `Standing
 - The `schema.sql` contains both old commented-out MySQL DDL and the active PostgreSQL DDL — the PostgreSQL tables are the live ones.
 - ETL scripts use `ON CONFLICT ... DO UPDATE` / `DO NOTHING` for idempotent inserts.
 - Position-to-stats-model mapping lives in `core/position_model_mapping.py`; when adding a new position or stat model, update both `POSITION_MODEL_MAP_PER_SEASON` and `POSITION_MODEL_MAP_PER_GAME`.
-- Free API plan only supports seasons 2022–2024.
+- The team a player played for in a game comes from `player_game` (written at ingestion from the game's API response), never from `player_team`, which holds one roster team per season and is wrong for mid-season trades. See `docs/adr/0004-player-game-appearance-table.md`.
+- `season_id` is numbered newest-first (1 = 2025). Never order or compare by `season_id` to find the latest season; use `season.season_year`.
+- Postgres functions live in `src/backend/database/functions/` and schema changes for existing databases in `src/backend/database/migrations/`. Edit the file and re-apply it; never change a function only in the database.
 - API responses sometimes use fractional strings (`13/19`, `3/4`) that must be normalized manually.
 - `player_id` is the internal PK; `api_player_id` should be used when matching external API data.
 - ETL scripts must remain idempotent (`ON CONFLICT DO UPDATE/NOTHING`).

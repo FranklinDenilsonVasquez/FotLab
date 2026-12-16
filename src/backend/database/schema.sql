@@ -416,3 +416,21 @@
         FOREIGN KEY (player_id) REFERENCES player(player_id),
         FOREIGN KEY (game_id) REFERENCES game(game_id)
     );
+
+-- Player Game Appearance (see CONTEXT.md, docs/adr/0004-player-game-appearance-table.md)
+-- One row per player per game they recorded stats in, with the team they
+-- played for in that game, taken from the game's own API response.
+-- This is the source of truth for "who played for whom in a game".
+-- Never derive a game's team from player_team, which is one roster team per season.
+    CREATE TABLE player_game(
+        player_id INT NOT NULL,
+        game_id INT NOT NULL,
+        team_id INT NOT NULL,
+
+        PRIMARY KEY (player_id, game_id),
+        FOREIGN KEY (player_id) REFERENCES player(player_id),
+        FOREIGN KEY (game_id) REFERENCES game(game_id),
+        FOREIGN KEY (team_id) REFERENCES team(team_id)
+    );
+
+    CREATE INDEX idx_player_game_game_id ON player_game(game_id);
