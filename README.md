@@ -1,6 +1,6 @@
 # FotLab
 
-FotLab tracks NFL game, team, and player stats for the 2022-2024 seasons and surfaces them through a FastAPI backend and a React frontend.
+FotLab tracks NFL game, team, and player stats for past and present seasons and surfaces them through a FastAPI backend and a React frontend.
 
 Data is pulled from an external NFL stats API, normalized, and stored in PostgreSQL. The frontend presents a game-centric view built around three panels: a game list, a field diagram for the selected game, and conference/division standings. Player cards show position-specific stat breakdowns alongside a computed **Player Game Rating** - a 0.0-10.0 score derived from a player's own stat line in a given game.
 
@@ -20,7 +20,7 @@ These instructions will get you a copy of the project running locally for develo
 - Python 3.11+ with `pip`
 - Node.js and `npm`
 - PostgreSQL
-- An API key for the external NFL stats provider (free tier only supports the 2022-2024 seasons)
+- An API key for the external NFL stats provider
 
 ### Installing
 
@@ -96,7 +96,7 @@ The frontend is deployed on Vercel. The backend runs as a standalone FastAPI ser
 
 ## Authors
 
-- **Franklin D. Vasquez** - *Initial work* - [FranklinDenilsonVasquez](https://github.com/FranklinDenilsonVasquez)
+- **Franklin D. Vasquez** - _Initial work_ - [FranklinDenilsonVasquez](https://github.com/FranklinDenilsonVasquez)
 
 ## License
 
