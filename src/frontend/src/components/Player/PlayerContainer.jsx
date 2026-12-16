@@ -10,6 +10,7 @@ import { MdAccountCircle } from "react-icons/md";
 import usePlayerCardStore from "../../store/usePlayerCardStore";
 import { getRatingColor } from "../../utils/ratingColor";
 import { getHeadshotSrc } from "../../utils/headshot";
+import StatBadges from "./StatBadges";
 
 function PlayerContainer({ game, players }) {
   const { fetchGameRoster, fetchGamePlayers, setRoster, rosters } =
@@ -197,12 +198,13 @@ function PlayerContainer({ game, players }) {
             )}
             {player?.rating != null && (
               <span
-                className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 min-w-[16px] rounded-md border border-[#0f0f0f] px-[3px] text-center text-[length:clamp(6px,1.4vw,10px)] max-lg:text-[length:clamp(8px,2.6cqw,11px)] font-bold leading-[1.4] text-[#0f0f0f] whitespace-nowrap pointer-events-none group-hover:text-[length:clamp(8px,1vw,11px)]"
+                className="absolute -top-1.5 -right-2 min-w-[16px] rounded-md border border-[#0f0f0f] px-[3px] text-center text-[length:clamp(6px,1.4vw,10px)] max-lg:text-[length:clamp(8px,2.6cqw,11px)] font-bold leading-[1.4] text-[#0f0f0f] whitespace-nowrap pointer-events-none group-hover:text-[length:clamp(8px,1vw,11px)]"
                 style={{ backgroundColor: getRatingColor(player.rating) }}
               >
                 {player.rating.toFixed(1)}
               </span>
             )}
+            <StatBadges player={player} />
             <span className="absolute top-[110%] left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-center font-bold text-[#f9f9f9] [text-shadow:0_6px_12px_rgb(0,0,0)] max-lg:text-[xx-small] group-hover:inline-block">
               {" "}
               {player ? player.player_name : slot.id}{" "}
@@ -241,12 +243,13 @@ function PlayerContainer({ game, players }) {
             )}
             {player?.rating != null && (
               <span
-                className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 min-w-[16px] rounded-md border border-[#0f0f0f] px-[3px] text-center text-[length:clamp(6px,1.4vw,10px)] max-lg:text-[length:clamp(8px,2.6cqw,11px)] font-bold leading-[1.4] text-[#0f0f0f] whitespace-nowrap pointer-events-none group-hover:text-[length:clamp(8px,1vw,11px)]"
+                className="absolute -top-1.5 -right-2 min-w-[16px] rounded-md border border-[#0f0f0f] px-[3px] text-center text-[length:clamp(6px,1.4vw,10px)] max-lg:text-[length:clamp(8px,2.6cqw,11px)] font-bold leading-[1.4] text-[#0f0f0f] whitespace-nowrap pointer-events-none group-hover:text-[length:clamp(8px,1vw,11px)]"
                 style={{ backgroundColor: getRatingColor(player.rating) }}
               >
                 {player.rating.toFixed(1)}
               </span>
             )}
+            <StatBadges player={player} />
             <span className="absolute top-[110%] left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-center font-bold text-[#f9f9f9] [text-shadow:0_6px_12px_rgb(0,0,0)] max-lg:text-[xx-small] group-hover:inline-block">
               {" "}
               {player ? player.player_name : slot.id}{" "}

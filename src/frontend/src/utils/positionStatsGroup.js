@@ -34,7 +34,7 @@ export const positionStatsGroup = {
       { key: "passing_average", label: "Passing Average" },
       { key: "passer_rating", label: "Passer Rating" },
       { key: "passing_yards", label: "Passing yards" },
-      { key: "passing_touch_downs", label: "Passing Toushdowns" },
+      { key: "passing_touch_downs", label: "Passing Touchdowns" },
       { key: "passing_interceptions", label: "Interceptions" },
       { key: "sacks_total", label: "Sacks" },
       { key: "sacks_yards", label: "Sack Yards" },
