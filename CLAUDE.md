@@ -68,3 +68,22 @@ After implementing:
 1. Run tests if available
 2. Explain architectural decisions.
 3. Prefer minimal changes over rewrites.
+
+## Comments
+
+Write comments for a developer who knows the language but is new to this project.
+
+- Explain **why**, not what: business rules, tradeoffs, workarounds, non-obvious constraints.
+- Don't comment code that is already clear. Prefer a better name over a comment.
+- Keep inline comments to 1-2 lines, placed above the code they describe.
+- Add a short docstring to exported/public functions only when the name and types don't tell the full story (side effects, units, edge cases, errors thrown).
+- When you change code, update or remove any comment it makes outdated.
+- Never leave commented-out code or comments about the edit itself ("added this", "fixed bug", "new version").
+- Format TODOs as `TODO: <what> - <why it's not done yet>`.
+
+Example:
+
+```ts
+// Bad: loop through the games and skip null scores
+// Good: scores are null until kickoff, so skip those games to avoid skewing averages
+```
