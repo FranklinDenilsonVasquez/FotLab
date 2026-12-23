@@ -48,19 +48,22 @@ python -m src.backend.scripts.insert_all
 `src/backend/database/schema.sql` is the full schema for a fresh database.
 Changes to an existing database live in `src/backend/database/migrations/`, and the Postgres functions the API calls live in `src/backend/database/functions/`.
 Both are safe to re-run.
-Apply them as the database user that owns the objects:
+Apply them as the database user that owns the objects, in this order:
 
 ```bash
+# 1. Add the player_game table
 psql -d nfl_tracker -f src/backend/database/migrations/0001_add_player_game.sql
+
+# 2. Backfill player_game for games that were already ingested.
+#    Re-fetches each game from the API (one request per game) and can be stopped and resumed.
+python -m src.backend.scripts.backfill_player_game
+
+# 3. Switch the API over to the new function
 psql -d nfl_tracker -f src/backend/database/functions/get_player_game_stats.sql
 ```
 
-After `0001_add_player_game.sql`, backfill the new `player_game` table for games that were already ingested.
-It re-fetches each game from the API (one request per game) and can be stopped and resumed:
-
-```bash
-python -m src.backend.scripts.backfill_player_game
-```
+Step 3 comes last because the new function only shows players who have `player_game` rows.
+Running it before the backfill finishes shows empty fields for the games not yet backfilled, while the old function keeps working until then.
 
 Start the API server:
 

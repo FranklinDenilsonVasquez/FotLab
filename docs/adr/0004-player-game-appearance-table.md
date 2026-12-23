@@ -41,5 +41,6 @@ Two smaller gaps were found at the same time:
 
 - `player_team` remains the per-season roster (jersey number, team roster pages) and must not be used to decide which team a player played for in a game.
 - Any new code that needs a "latest" season must order by `season.season_year`, never by `season_id`.
-- Each database (local, prod) needs the migration, the function file and the backfill applied, in that order (see `src/backend/database/migrations/0001_add_player_game.sql`).
+- Each database (local, prod) needs the migration, the backfill and the function file applied, in that order (see `src/backend/database/migrations/0001_add_player_game.sql`).
+  The function goes last because it shows only players with `player_game` rows, so replacing it before the backfill finishes empties the field for every game not yet backfilled.
 - The API response shape of `GET /games/{game_id}/player-stats` is unchanged, so the frontend needs no changes.
